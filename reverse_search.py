@@ -143,8 +143,12 @@ def search_reverse_image(image_input: str) -> dict:
         }
 
     # ── Determine input type (local file vs URL) ──────────────
-    is_url = image_input.startswith("http://") or image_input.startswith("https://")
-    is_local = not is_url and os.path.exists(image_input)
+    parsed_input = urlparse(image_input)
+    is_url = (
+        parsed_input.scheme.lower() in ("http", "https")
+        and bool(parsed_input.hostname)
+    )
+    is_local = not is_url and os.path.isfile(image_input)
 
     if not is_url and not is_local:
         return {
