@@ -16,9 +16,14 @@ def main(artifact_path: str, contract_address: str, identifier: str) -> int:
         print(f"[ERROR] Verification artifact not found: {artifact_path}")
         return 1
 
-    with open(artifact_path, encoding="utf-8") as artifact_file:
-        recorded_data = json.load(artifact_file)
-    if set(recorded_data) != {"url", "title", "source"}:
+    try:
+        with open(artifact_path, encoding="utf-8") as artifact_file:
+            recorded_data = json.load(artifact_file)
+    except (OSError, json.JSONDecodeError) as error:
+        print(f"[ERROR] Could not read verification artifact: {error}")
+        return 1
+
+    if not isinstance(recorded_data, dict) or set(recorded_data) != {"url", "title", "source"}:
         print("[ERROR] Verification artifact does not contain the expected canonical fields.")
         return 1
 
