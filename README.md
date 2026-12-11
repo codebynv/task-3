@@ -431,3 +431,14 @@ The selection framework describes **Proof of building**, **Task performance**, *
 **TASK #3 · FACE → DISCOVERY → PROOF**
 
 </div>
+
+## Reproducibility and safe verification
+
+For a repeatable verification run, preserve the boundary between discovery and integrity checking:
+
+- Use the same canonical fields and deterministic serialization when calculating the SHA-256 fingerprint.
+- Persist the canonical record used for the original hash so a later check can reproduce it.
+- Read the stored fingerprint back from the test network and compare it with the locally recomputed value.
+- Perform tamper tests on a copy of the record; do not overwrite the original evidence or submit the altered copy as a replacement.
+- Treat reverse-image matches as candidate source references only. They do not establish a person's identity, ownership, or authorization.
+
