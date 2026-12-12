@@ -442,3 +442,12 @@ For a repeatable verification run, preserve the boundary between discovery and i
 - Perform tamper tests on a copy of the record; do not overwrite the original evidence or submit the altered copy as a replacement.
 - Treat reverse-image matches as candidate source references only. They do not establish a person's identity, ownership, or authorization.
 
+## Reproducible verification run
+
+A verification run should be repeatable from the persisted canonical record:
+
+- Keep the canonical URL, title, and source fields consistent before serialization.
+- Recompute the SHA-256 fingerprint from the stored record.
+- Read the recorded fingerprint from the test network and compare the values.
+- Run the tamper test against a separate copy so the original record remains unchanged.
+- Describe reverse-image matches as candidate sources, not proof of identity or ownership.
