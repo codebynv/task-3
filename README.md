@@ -451,3 +451,13 @@ A verification run should be repeatable from the persisted canonical record:
 - Read the recorded fingerprint from the test network and compare the values.
 - Run the tamper test against a separate copy so the original record remains unchanged.
 - Describe reverse-image matches as candidate sources, not proof of identity or ownership.
+
+## Evidence handling and credential hygiene
+
+The pipeline processes face images and external search results, so keep demonstration evidence controlled:
+
+- Use consented test images and avoid publishing identifiable images or generated face artifacts unnecessarily.
+- Keep API keys, RPC endpoints containing credentials, private keys, and local environment files out of commits.
+- Store only the minimum canonical metadata needed for the integrity demonstration.
+- Verify that logs and screenshots do not expose secrets or unrelated personal information.
+- When sharing a result, distinguish a matching search result from verified identity; the blockchain record proves integrity of the stored fingerprint, not the truth of the source claim.
