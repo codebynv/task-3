@@ -461,3 +461,15 @@ The pipeline processes face images and external search results, so keep demonstr
 - Store only the minimum canonical metadata needed for the integrity demonstration.
 - Verify that logs and screenshots do not expose secrets or unrelated personal information.
 - When sharing a result, distinguish a matching search result from verified identity; the blockchain record proves integrity of the stored fingerprint, not the truth of the source claim.
+
+## Face-processing test matrix
+
+For a repeatable demonstration, cover more than one successful input:
+
+- A clear image containing one face should follow the normal detection and embedding path.
+- An image with no detectable face should stop before reverse search and blockchain submission.
+- An unreadable or unsupported file should produce a controlled input error.
+- Multiple detected faces should follow the documented selection rule rather than silently choosing an arbitrary result.
+- Re-run verification against the saved canonical record without creating a new on-chain transaction.
+
+Use only images that are appropriate and authorized for the demonstration.
