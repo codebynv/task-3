@@ -473,3 +473,7 @@ For a repeatable demonstration, cover more than one successful input:
 - Re-run verification against the saved canonical record without creating a new on-chain transaction.
 
 Use only images that are appropriate and authorized for the demonstration.
+
+## Image processing reproducibility
+
+Record the input image dimensions, preprocessing steps, parameter values, and output dimensions for each experiment. Reuse the same sample inputs when comparing changes so visual differences can be attributed to the processing step being tested.
