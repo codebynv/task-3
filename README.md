@@ -481,3 +481,7 @@ Record the input image dimensions, preprocessing steps, parameter values, and ou
 ## Integrity verification checks
 
 For a stored fingerprint, verify that the original file reproduces the same digest and that a modified file produces a different digest. Keep the canonicalization and hashing steps documented so verification is repeatable across runs.
+
+## External service failure handling
+
+Test the pipeline when an external lookup or RPC service is unavailable, slow, or returns malformed data. Preserve the local evidence already collected, return a clear failure state, and avoid recording an incomplete operation as verified.
