@@ -485,3 +485,14 @@ For a stored fingerprint, verify that the original file reproduces the same dige
 ## External service failure handling
 
 Test the pipeline when an external lookup or RPC service is unavailable, slow, or returns malformed data. Preserve the local evidence already collected, return a clear failure state, and avoid recording an incomplete operation as verified.
+
+## Face-match threshold evaluation notes
+
+Evaluate matching behavior with a documented threshold rather than relying on a single example:
+
+- Keep genuine-match and non-match examples separate during evaluation.
+- Record the threshold used for each experiment.
+- Inspect borderline scores instead of treating every score as equally certain.
+- Track false acceptance and false rejection cases separately.
+- Avoid presenting a similarity score as proof of identity by itself.
+- Preserve enough evaluation context to reproduce comparisons without exposing unnecessary personal data.
