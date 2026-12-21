@@ -496,3 +496,14 @@ Evaluate matching behavior with a documented threshold rather than relying on a 
 - Track false acceptance and false rejection cases separately.
 - Avoid presenting a similarity score as proof of identity by itself.
 - Preserve enough evaluation context to reproduce comparisons without exposing unnecessary personal data.
+
+## Verification record lifecycle
+
+Treat a verification result as a record with a clear lifecycle:
+
+- Store the reference to the evidence used for the verification attempt.
+- Distinguish pending, completed, rejected, and unavailable outcomes.
+- Preserve the time and method associated with a result.
+- Make repeated checks traceable without overwriting earlier outcomes.
+- Ensure a failed external confirmation is not displayed as a successful verification.
+- Provide a clear reason when a reviewer must inspect the result manually.
