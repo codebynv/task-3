@@ -507,3 +507,8 @@ Treat a verification result as a record with a clear lifecycle:
 - Make repeated checks traceable without overwriting earlier outcomes.
 - Ensure a failed external confirmation is not displayed as a successful verification.
 - Provide a clear reason when a reviewer must inspect the result manually.
+
+
+## Image Input Normalization
+
+Keep image preprocessing consistent between development, evaluation, and production paths. Validate file type and dimensions, normalize orientation, and handle unsupported or corrupted inputs with a clear error. Record the preprocessing assumptions alongside evaluation results so model behavior can be reproduced.
