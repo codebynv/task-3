@@ -512,3 +512,8 @@ Treat a verification result as a record with a clear lifecycle:
 ## Image Input Normalization
 
 Keep image preprocessing consistent between development, evaluation, and production paths. Validate file type and dimensions, normalize orientation, and handle unsupported or corrupted inputs with a clear error. Record the preprocessing assumptions alongside evaluation results so model behavior can be reproduced.
+
+
+## Threshold Calibration Record
+
+Evaluate the selected decision threshold against a held-out validation set rather than choosing it from training performance. Report the precision-recall trade-off and inspect false positives and false negatives at the chosen threshold. Keep the threshold selection rationale with the evaluation so later comparisons use the same basis.
