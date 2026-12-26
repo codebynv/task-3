@@ -517,3 +517,8 @@ Keep image preprocessing consistent between development, evaluation, and product
 ## Threshold Calibration Record
 
 Evaluate the selected decision threshold against a held-out validation set rather than choosing it from training performance. Report the precision-recall trade-off and inspect false positives and false negatives at the chosen threshold. Keep the threshold selection rationale with the evaluation so later comparisons use the same basis.
+
+
+## Reproducible Dataset Splits
+
+Use a recorded random seed and a consistent split strategy so evaluation can be repeated. Keep related samples together when grouping matters, preserve class proportions when appropriate, and prevent records from appearing across training and validation partitions. Store split metadata with the experiment results.
