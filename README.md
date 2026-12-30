@@ -522,3 +522,8 @@ Evaluate the selected decision threshold against a held-out validation set rathe
 ## Reproducible Dataset Splits
 
 Use a recorded random seed and a consistent split strategy so evaluation can be repeated. Keep related samples together when grouping matters, preserve class proportions when appropriate, and prevent records from appearing across training and validation partitions. Store split metadata with the experiment results.
+
+
+## Inference Input Contract
+
+Define the exact input fields, types, shapes, and preprocessing expectations accepted by the inference path. Reject malformed or unsupported inputs with actionable errors, and keep training-time and inference-time transformations aligned. Version the contract when a change could affect existing callers and test representative valid and invalid payloads.
