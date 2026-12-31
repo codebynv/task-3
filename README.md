@@ -532,3 +532,8 @@ Define the exact input fields, types, shapes, and preprocessing expectations acc
 ## Confidence Calibration Review
 
 Check whether predicted confidence values correspond to observed correctness on held-out data. Use a suitable calibration summary or plot, compare calibration before and after any adjustment, and keep the evaluation split separate from training. Document how confidence should be interpreted by downstream users.
+
+
+## Evaluation Threshold Monitoring
+
+Track the chosen decision threshold and the metrics that justified it across evaluation runs. Revisit the threshold when data characteristics or error costs change, and compare results on a suitable validation set. Keep threshold updates versioned so deployed behavior can be traced to the evaluation that supported it.
