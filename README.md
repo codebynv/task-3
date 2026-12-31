@@ -527,3 +527,8 @@ Use a recorded random seed and a consistent split strategy so evaluation can be 
 ## Inference Input Contract
 
 Define the exact input fields, types, shapes, and preprocessing expectations accepted by the inference path. Reject malformed or unsupported inputs with actionable errors, and keep training-time and inference-time transformations aligned. Version the contract when a change could affect existing callers and test representative valid and invalid payloads.
+
+
+## Confidence Calibration Review
+
+Check whether predicted confidence values correspond to observed correctness on held-out data. Use a suitable calibration summary or plot, compare calibration before and after any adjustment, and keep the evaluation split separate from training. Document how confidence should be interpreted by downstream users.
