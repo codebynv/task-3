@@ -537,3 +537,8 @@ Check whether predicted confidence values correspond to observed correctness on 
 ## Evaluation Threshold Monitoring
 
 Track the chosen decision threshold and the metrics that justified it across evaluation runs. Revisit the threshold when data characteristics or error costs change, and compare results on a suitable validation set. Keep threshold updates versioned so deployed behavior can be traced to the evaluation that supported it.
+
+
+## Error Analysis by Input Segment
+
+Review false positives and false negatives across meaningful input segments to identify where model behavior differs. Check sample sizes and label quality before drawing conclusions, and record the examples that explain the largest error patterns. Use the findings to guide targeted data improvements or further evaluation rather than assuming one global change will solve every issue.
